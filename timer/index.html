@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шаг 1 · Пауза</title>
+<style>
+:root{--ink:#1b3a8a;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-style:italic}
+.sheet{width:min(94vw,440px);margin:4vw 0;border:3px solid var(--ink);padding:22px 20px;text-align:center;position:relative}
+.sheet:before{content:"";position:absolute;inset:6px;border:1px solid var(--ink);opacity:.35;pointer-events:none}
+.step{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+h1{margin:6px 0 4px;font-size:30px}
+p{margin:6px 0 14px}
+.time{font-size:72px;font-weight:700;letter-spacing:.04em;margin:8px 0;font-variant-numeric:tabular-nums}
+.bar{height:10px;border:2px solid var(--ink);margin:8px 0 16px}
+.bar i{display:block;height:100%;width:0;background:var(--ink)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;font-style:italic;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:10px 16px;font-size:16px;cursor:pointer}
+button.on{background:var(--ink);color:#fff}
+.go{font-size:20px;padding:12px 28px}
+.done{display:none;color:var(--red);font-weight:700;margin-top:14px}
+.next{margin-top:18px;font-size:14px;opacity:.8;border-top:1px solid var(--ink);padding-top:10px}
+</style></head><body>
+<div class="sheet">
+  <div class="step">Шаг 1 из 4 · Узел «Пауза»</div>
+  <h1>Работа подождёт</h1>
+  <p>Налейте кофе, выберите время и нажмите «Старт».</p>
+  <div class="row" id="presets">
+    <button data-m="5">5 мин</button>
+    <button data-m="10">10 мин</button>
+    <button data-m="15" class="on">15 мин</button>
+  </div>
+  <div class="time" id="t">15:00</div>
+  <div class="bar"><i id="b"></i></div>
+  <div class="row">
+    <button class="go" id="go">Старт</button>
+    <button id="rs">Сброс</button>
+  </div>
+  <div class="done" id="done">Время вышло. Кофе допит? Работа подождала — можно возвращаться.</div>
+  <div class="next">Следующий шаг — код № 2 на открытке.</div>
+</div>
+<script>
+var total=15*60,left=total,timer=null,end=0;
+var t=document.getElementById('t'),b=document.getElementById('b'),go=document.getElementById('go'),done=document.getElementById('done');
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function draw(){t.textContent=fmt(left);b.style.width=(100*(total-left)/total)+'%'}
+function stop(){clearInterval(timer);timer=null;go.textContent='Старт'}
+function tick(){left=Math.max(0,Math.round((end-Date.now())/1000));draw();
+  if(left<=0){stop();done.style.display='block';if(navigator.vibrate)navigator.vibrate([300,150,300])}}
+go.onclick=function(){
+  if(timer){stop();go.textContent='Продолжить';return}
+  if(left<=0)left=total;
+  done.style.display='none';end=Date.now()+left*1000;timer=setInterval(tick,250);go.textContent='Пауза';tick()};
+document.getElementById('rs').onclick=function(){stop();left=total;done.style.display='none';draw()};
+Array.prototype.forEach.call(document.querySelectorAll('#presets button'),function(x){
+  x.onclick=function(){stop();Array.prototype.forEach.call(document.querySelectorAll('#presets button'),function(y){y.classList.remove('on')});
+    x.classList.add('on');total=left=(+x.dataset.m)*60;done.style.display='none';draw()}});
+draw();
+</script>
+</body></html>

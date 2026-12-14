@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шаг 3 · Квиз</title>
+<style>
+:root{--ink:#1b3a8a;--red:#b3261e;--ok:#1f7a3a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-style:italic}
+.sheet{width:min(94vw,480px);margin:4vw 0;border:3px solid var(--ink);padding:22px 20px;position:relative}
+.sheet:before{content:"";position:absolute;inset:6px;border:1px solid var(--ink);opacity:.35;pointer-events:none}
+.step{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;text-align:center}
+h1{margin:6px 0 10px;font-size:26px;text-align:center}
+.q{font-size:19px;margin:10px 0 14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-style:italic;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:10px 12px;margin:8px 0;cursor:pointer}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fact{margin:12px 0 0;font-size:15px;min-height:42px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px}
+.nxt{font:inherit;font-style:italic;font-size:16px;color:#fff;background:var(--ink);border:2px solid var(--ink);padding:8px 18px;cursor:pointer;display:none}
+.end{text-align:center}
+.score{font-size:48px;font-weight:700;margin:8px 0}
+.note{margin-top:16px;font-size:14px;opacity:.8;border-top:1px solid var(--ink);padding-top:10px;text-align:center}
+</style></head><body>
+<div class="sheet" id="app"></div>
+<script>
+var Q=[
+ {q:"Из какого языка название Depeche Mode?",o:["Английский","Французский","Немецкий"],a:1,f:"Группа назвала себя по французскому модному журналу. Название можно перевести как «модный вестник»."},
+ {q:"В каком городе была создана группа?",o:["Манчестер","Лондон","Бэзилдон"],a:2,f:"Бэзилдон, графство Эссекс, 1980 год."},
+ {q:"Кто основал группу и ушёл после первого альбома, а потом создал Yazoo и Erasure?",o:["Мартин Гор","Винс Кларк","Алан Уайлдер"],a:1,f:"Винс Кларк. После его ухода главным автором песен стал Мартин Гор."},
+ {q:"Какой альбом 1990 года включает «Personal Jesus» и «Enjoy the Silence»?",o:["Violator","Ultra","Black Celebration"],a:0,f:"Violator, 1990 год, одна из самых известных работ группы."},
+ {q:"В каком году Depeche Mode приняли в Зал славы рок-н-ролла?",o:["2010","2015","2020"],a:2,f:"В 2020 году, в одном классе с Nine Inch Nails и T. Rex."},
+ {q:"Как называется альбом 2023 года, вышедший после смерти Эндрю Флетчера?",o:["Memento Mori","Spirits in the Forest","Exciter"],a:0,f:"Memento Mori, март 2023 года."}
+];
+var i=0,s=0,app=document.getElementById('app');
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function show(){
+  if(i>=Q.length){return end()}
+  var q=Q[i];
+  var h='<div class="step">Шаг 3 из 4 · Квиз</div><h1>Depeche Mode</h1><div class="q">'+(i+1)+'. '+esc(q.q)+'</div>';
+  q.o.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});
+  h+='<div class="fact" id="f"></div><div class="nav"><span>Вопрос '+(i+1)+' из '+Q.length+'</span><button class="nxt" id="n">'+(i==Q.length-1?'Результат':'Дальше')+'</button></div>';
+  app.innerHTML=h;
+  Array.prototype.forEach.call(app.querySelectorAll('.opt'),function(b){
+    b.onclick=function(){
+      var k=+b.dataset.k;
+      Array.prototype.forEach.call(app.querySelectorAll('.opt'),function(x){x.disabled=true;
+        if(+x.dataset.k==q.a)x.classList.add('good');});
+      if(k==q.a){s++}else{b.classList.add('bad')}
+      document.getElementById('f').textContent=q.f;
+      document.getElementById('n').style.display='inline-block';
+    }});
+  document.getElementById('n').onclick=function(){i++;show()};
+}
+function end(){
+  var m=s>=5?"Знаток. Подарок попал в цель.":s>=3?"Хороший результат. Музыку явно знаете.":"Ничего страшного: кофе и пауза всё исправят.";
+  app.innerHTML='<div class="end"><div class="step">Шаг 3 из 4 · Итог</div><h1>Ваш результат</h1><div class="score">'+s+' из '+Q.length+'</div><p>'+m+'</p>'+
+  '<button class="nxt" style="display:inline-block" onclick="i=0;s=0;show()">Ещё раз</button></div><div class="note">Следующий шаг — код № 4 на открытке.</div>';
+}
+show();
+</script>
+</body></html>
