@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Новым годом!</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#fdf3e3 0%,#f9e4d0 55%,#f3d3c0 100%);
+  color:#4a2f2a;font-family:Georgia,"Times New Roman",serif;line-height:1.6;overflow-x:hidden}
+.card{position:relative;z-index:2;width:min(92vw,520px);margin:6vw 0;padding:34px 26px 28px;
+  background:rgba(255,252,246,.78);border-radius:22px;
+  box-shadow:0 10px 40px rgba(120,70,50,.18);text-align:center}
+.step{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a07860;margin-bottom:6px}
+.tree{font-size:44px;line-height:1;margin:2px 0 8px}
+h1{margin:0 0 14px;font-size:27px;font-weight:normal;font-style:italic;color:#8a3b2c}
+p{margin:0 0 16px;font-size:19px}
+.sign{margin-top:22px;font-size:20px;font-style:italic;color:#8a3b2c}
+.sign small{display:block;font-size:14px;color:#a07860;margin-top:4px;font-style:normal}
+.next{margin-top:22px;font-size:13px;color:#a07860}
+.fade{opacity:0;animation:in 1.1s ease forwards}
+.f1{animation-delay:.2s}.f2{animation-delay:1.2s}.f3{animation-delay:2.4s}.f4{animation-delay:3.6s}.f5{animation-delay:4.6s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* лёгкий снег */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-10px;color:#fff;font-style:normal;text-shadow:0 0 4px rgba(200,170,150,.5);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+.snow i:nth-child(1){left:6%;font-size:14px;animation-duration:11s}
+.snow i:nth-child(2){left:18%;font-size:10px;animation-duration:14s;animation-delay:-4s}
+.snow i:nth-child(3){left:31%;font-size:16px;animation-duration:12s;animation-delay:-8s}
+.snow i:nth-child(4){left:46%;font-size:11px;animation-duration:15s;animation-delay:-2s}
+.snow i:nth-child(5){left:58%;font-size:15px;animation-duration:10s;animation-delay:-6s}
+.snow i:nth-child(6){left:70%;font-size:12px;animation-duration:13s;animation-delay:-9s}
+.snow i:nth-child(7){left:82%;font-size:17px;animation-duration:12s;animation-delay:-1s}
+.snow i:nth-child(8){left:93%;font-size:11px;animation-duration:16s;animation-delay:-5s}
+@media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1}.snow{display:none}}
+</style></head><body>
+<div class="snow"><i>❄</i><i>❅</i><i>❄</i><i>❆</i><i>❄</i><i>❅</i><i>❄</i><i>❆</i></div>
+<div class="card">
+  <div class="step">Шаг 2 · Прочитай</div>
+  <div class="tree">🎄</div>
+  <h1 class="fade f1">Роман Юрьевич, с Новым годом!</h1>
+  <p class="fade f2">Пусть в новом году проекты складываются, идеи воплощаются, а для отдыха всегда находится время. Желаю здоровья, домашнего тепла и хороших людей рядом!</p>
+  <p class="fade f3">Пусть кофе будет крепким, любимая музыка — погромче, а поводов для радости — побольше.</p>
+  <div class="sign fade f4">Ваш Тайный Санта</div>
+  <div class="next fade f5">Дальше — код № 3 на открытке</div>
+</div>
+</body></html>

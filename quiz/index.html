@@ -37,7 +37,7 @@ function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function show(){
   if(i>=Q.length){return end()}
   var q=Q[i];
-  var h='<div class="step">Шаг 3 из 4 · Квиз</div><h1>Depeche Mode</h1><div class="q">'+(i+1)+'. '+esc(q.q)+'</div>';
+  var h='<div class="step">Шаг 3 из 4 · Отвечай</div><h1>Depeche Mode</h1><div class="q">'+(i+1)+'. '+esc(q.q)+'</div>';
   q.o.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});
   h+='<div class="fact" id="f"></div><div class="nav"><span>Вопрос '+(i+1)+' из '+Q.length+'</span><button class="nxt" id="n">'+(i==Q.length-1?'Результат':'Дальше')+'</button></div>';
   app.innerHTML=h;
@@ -54,7 +54,7 @@ function show(){
 }
 function end(){
   var m=s>=5?"Знаток. Подарок попал в цель.":s>=3?"Хороший результат. Музыку явно знаете.":"Ничего страшного: кофе и пауза всё исправят.";
-  app.innerHTML='<div class="end"><div class="step">Шаг 3 из 4 · Итог</div><h1>Ваш результат</h1><div class="score">'+s+' из '+Q.length+'</div><p>'+m+'</p>'+
+  app.innerHTML='<div class="end"><div class="step">Шаг 3 из 4 · Отвечай</div><h1>Ваш результат</h1><div class="score">'+s+' из '+Q.length+'</div><p>'+m+'</p>'+
   '<button class="nxt" style="display:inline-block" onclick="i=0;s=0;show()">Ещё раз</button></div><div class="note">Следующий шаг — код № 4 на открытке.</div>';
 }
 show();
